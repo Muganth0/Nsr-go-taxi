@@ -6,7 +6,7 @@ let lastFare = {distance:0, distanceForFare:0, total:0, mode:'oneway', live:fals
 
 const $ = id => document.getElementById(id);
 const toast = msg => { const t=$('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2500); };
-function openWhatsApp(text){ window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(text),'_blank'); }
+function openWhatsApp(text){ if(window.nsrTrack) window.nsrTrack('whatsapp_open'); window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(text),'_blank'); }
 function vehicleName(v){ return v==='crysta' ? 'Innova Crysta' : v==='tempo' ? 'Tempo Traveller' : v.charAt(0).toUpperCase()+v.slice(1); }
 function currentVehicle(){ return $('vehicleSelect').value; }
 
@@ -129,6 +129,7 @@ function renderFareResult(f){
   }
 
   $('fareResult').classList.remove('hidden');
+  if(window.nsrTrack) window.nsrTrack('fare_shown');
   $('fareWhatsapp').href = '#';
   $('fareWhatsapp').onclick = (e)=>{
     e.preventDefault();
@@ -264,6 +265,27 @@ function invalidateFare(){
 }
 if($('returnDate')) $('date').addEventListener('change',()=>{$('returnDate').min=$('date').value; if($('returnDate').value && $('returnDate').value < $('date').value) $('returnDate').value=$('date').value;});
 
+
+/* Quick quote: send whatever is filled in, without calculating a fare first */
+$('quickQuote').addEventListener('click', ()=>{
+  const pickup=$('pickup').value.trim(), destination=$('destination').value.trim();
+  if(!pickup || (!destination && tripType!=='local')){ toast('Enter pickup and destination first.'); return; }
+  const trip = document.querySelector('.booking-tabs button.active').textContent.trim();
+  openWhatsApp(['NSR GO TAXI - Quote Request','', 'Trip: '+trip, 'Pickup: '+pickup,
+    'Destination: '+(destination||'Not specified'), 'Date: '+($('date').value||'Not specified'),
+    'Time: '+($('time').value||'Not specified'),
+    ...(tripType==='roundtrip' ? ['Return Date: '+($('returnDate').value||'Not specified')] : []),
+    ...(tripType==='local' ? ['Local Package Duration: '+($('localDuration').value||'Not specified')] : []),
+    'Passengers: '+$('passengers').value, 'Vehicle: '+vehicleName(currentVehicle()),
+    '', 'Please confirm availability and fare. I understand toll and parking charges are extra.'].join('\n'));
+});
+
+/* Prefill the trip when a landing page passes it in the link */
+const tripParams = new URLSearchParams(location.search);
+['pickup','destination'].forEach(id=>{
+  const value = tripParams.get(id);
+  if(value) $(id).value = value.slice(0,80);
+});
 
 /* Mobile navigation */
 const menuButton = document.querySelector('.menu');
