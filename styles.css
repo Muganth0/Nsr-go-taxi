@@ -1345,3 +1345,30 @@ body{padding-bottom:54px}
   .hero-trust>div{max-width:100%}
   .booking-tabs button{padding:10px 12px}
 }
+
+/* Tour guide page */
+.guide-hero{padding:72px 24px;text-align:center;color:#fff;background:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.78)),url('assets/ooty.jpg') center/cover no-repeat}
+.guide-hero h1{font-size:clamp(32px,5vw,58px);line-height:1.1;margin:12px 0}
+.guide-hero h1 span{color:var(--yellow)}
+.guide-hero p{margin:0 0 24px;font-size:16px}
+.guide-grid{max-width:1200px;margin:0 auto;padding:48px 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.guide-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;scroll-margin-top:100px}
+.guide-photo{height:220px;background:#ddd center/cover no-repeat}
+.guide-photo.ooty{background-image:url('assets/ooty.jpg')}
+.guide-photo.munnar{background-image:url('assets/munnar.jpg')}
+.guide-photo.kodaikanal{background-image:url('assets/kodaikanal.jpg')}
+.guide-photo.athirappilly{background-image:url('assets/athirappilly.jpg')}
+.guide-photo.tirupati{background-image:url('assets/tirupati.jpg')}
+.guide-photo.coorg{background-image:url('assets/coorg.jpg')}
+.guide-photo+div{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:20px}
+.guide-card small{color:#8a6500;font-weight:800;letter-spacing:.8px}
+.guide-card h2{margin:6px 0 8px}
+.guide-card p{margin:0;color:var(--muted);line-height:1.6}
+.guide-card h4{margin:16px 0 6px}
+.guide-card ul{margin:0 0 20px;padding-left:18px;line-height:1.8}
+.guide-card .yellow-btn{margin-top:auto}
+.guide-cta{padding:56px 24px;text-align:center;background:#090909;color:#fff}
+.guide-cta p{color:#bbb;margin:0 0 24px}
+.guide-page .yellow-btn{display:inline-block;padding:13px 18px;border-radius:10px}
+@media(max-width:1000px){.guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.guide-grid{grid-template-columns:1fr}}
