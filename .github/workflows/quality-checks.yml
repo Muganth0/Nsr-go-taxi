@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: 20
       - name: Check JavaScript syntax
-        run: node --check script.js && node --check fare-engine.js
+        run: node --check script.js && node --check fare-engine.js && node --check lead.js
       - name: Run fare-engine tests
         run: node --test tests/fare-engine.test.cjs
       - name: Run static HTML and link checks

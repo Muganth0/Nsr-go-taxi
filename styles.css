@@ -1372,3 +1372,6 @@ body{padding-bottom:54px}
 .guide-page .yellow-btn{display:inline-block;padding:13px 18px;border-radius:10px}
 @media(max-width:1000px){.guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.guide-grid{grid-template-columns:1fr}}
+
+/* Secondary quick-quote button under the fare button */
+#quickQuote{margin-top:10px;background:#0c0c0c;color:#fff;border:0;border-radius:12px;padding:15px;font-weight:900;cursor:pointer}
