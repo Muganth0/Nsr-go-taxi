@@ -234,7 +234,7 @@ $('bookRequest').addEventListener('click', ()=>{
 $('closeModal').addEventListener('click', ()=>$('bookingModal').classList.add('hidden'));
 $('sendBooking').addEventListener('click', ()=>{
   const name=$('customerName').value.trim(), mobile=$('customerMobile').value.trim();
-  const digits=mobile.replace(/\\D/g,'');
+  const digits=mobile.replace(/\D/g,'');
   if(!name||!(digits.length===10 || (digits.length===12 && digits.startsWith('91')))){ toast('Enter a valid 10-digit Indian mobile number.'); return; }
   openWhatsApp(buildMessage('BOOKING REQUEST')+`\nCustomer Name: ${name}\nCustomer Mobile: ${mobile}`);
   $('bookingModal').classList.add('hidden'); toast('Opening WhatsApp…');
