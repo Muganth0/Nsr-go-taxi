@@ -1,9 +1,8 @@
 /* Lead capture shared by every page: click tracking, route prefill and the mobile menu. */
 (function () {
-  // Paste the Google Analytics 4 measurement ID (G-XXXXXXXXXX) to switch tracking on.
-  // While this is empty, no analytics script is loaded and nothing is sent.
-  // Update privacy.html before switching it on.
-  var GA_ID = '';
+  // Google Analytics 4 measurement ID. Clear this value to switch tracking off.
+  // privacy.html describes the analytics use.
+  var GA_ID = 'G-1J9NPTSREH';
   var PHONE = '917010123465';
 
   if (GA_ID) {
