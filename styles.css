@@ -1375,3 +1375,7 @@ body{padding-bottom:54px}
 
 /* Secondary quick-quote button under the fare button */
 #quickQuote{margin-top:10px;background:#0c0c0c;color:#fff;border:0;border-radius:12px;padding:15px;font-weight:900;cursor:pointer}
+
+/* Keep the extras tick boxes beside their labels at every width */
+.booking-form .booking-extras .check{display:flex;align-items:center;justify-content:flex-start;gap:12px}
+.booking-form .booking-extras .check input[type=checkbox]{flex:0 0 22px;width:22px;height:22px;min-height:0;margin:0;padding:0}

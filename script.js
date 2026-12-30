@@ -110,7 +110,7 @@ function renderFareResult(f){
   const hrs = f.minutes ? (Math.round(((f.mode==='roundtrip'?f.minutes*2:f.minutes)/60)*10)/10) : null;
   $('fareDistance').textContent = f.quoteOnly
     ? (f.service==='local' ? 'Local package: '+(f.duration || 'Duration to confirm') : (f.distanceForFare ? f.distanceForFare+' km' : 'Distance to confirm'))
-    : f.distanceForFare+' km'+(hrs ? ' · ~'+hrs+' hr' : '')+(f.live?'':' (approx.)');
+    : f.distanceForFare+' km'+(hrs ? ' · ~'+hrs+' hr without traffic' : '')+(f.live?'':' (approx.)');
   $('fareVehicle').textContent = vehicleName(currentVehicle());
   $('fareRate').textContent = f.quoteOnly ? 'Custom pricing' : '₹'+f.rate+'/km';
   $('fareBata').textContent = f.quoteOnly ? 'To be confirmed' : 'Driver Bata ₹'+f.driverBata.toLocaleString('en-IN');
